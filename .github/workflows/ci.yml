@@ -13,6 +13,7 @@ jobs:
   phases:
     name: phase checks (3.12)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 

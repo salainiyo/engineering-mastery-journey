@@ -1,5 +1,8 @@
 Engineering Mastery: The Inside-Out Journey
 
+[![CI](https://github.com/salainiyo/engineering-mastery-journey/actions/workflows/ci.yml/badge.svg)](https://github.com/salainiyo/engineering-mastery-journey/actions/workflows/ci.yml)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
+
 "Complexity is the enemy of reliability. To own the system, you must understand the architecture from the first line to the final deployment."
 
 The Mission
