@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  phases:
+    name: phase checks (3.12)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install phase test dependencies
+        run: python -m pip install --upgrade pip fastapi sqlmodel pytest httpx
+
+      - name: Byte-compile all phases
+        run: python -m compileall -q 01-task-cli 02-ETL-app 03-simple-app 08
+
+      - name: Run available phase tests
+        working-directory: 01-task-cli
+        run: python -m pytest -q
